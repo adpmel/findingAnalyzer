@@ -1,0 +1,34 @@
+<mvc:View
+  controllerName="finding.analyzer.uploader.controller.Upload"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m"
+  xmlns:unified="sap.ui.unified">
+  <App>
+    <Page title="Finding Uploader">
+      <content>
+        <VBox class="sapUiMediumMargin" width="100%">
+          <Title text="Cargar findings desde JSON" level="H2" />
+          <Text text="Selecciona el JSON exportado del servicio OData y ejecuta la carga." class="sapUiTinyMarginTop sapUiSmallMarginBottom" />
+
+          <unified:FileUploader
+            id="fileUploader"
+            width="32rem"
+            buttonText="Seleccionar JSON"
+            fileType="json"
+            mimeType="application/json"
+            placeholder="Selecciona un fichero .json"
+            change=".onFileChange"
+            class="sapUiSmallMarginBottom" />
+
+          <Button id="uploadButton" text="Cargar findings" type="Emphasized" press=".onUpload" enabled="false" />
+
+          <MessageStrip
+            id="resultMessage"
+            class="sapUiSmallMarginTop"
+            visible="false"
+            showIcon="true" />
+        </VBox>
+      </content>
+    </Page>
+  </App>
+</mvc:View>

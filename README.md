@@ -1,37 +1,76 @@
 # Finding Analyzer
 
-Aplicacion local preparada para SAP BTP Cloud Foundry para cargar y visualizar findings de migracion a SAP S/4.
+Proyecto CAP para modelar y exponer findings de una migracion a SAP S/4.
 
-## Fase 1
+## Inicio
 
-- Importar findings desde un JSON exportado de OData.
-- Mostrar findings en una tabla web.
-- Mantener la arquitectura abierta a futuros origenes, como un servicio OData configurable.
+Primera fase: definir el modelo de datos en CDS y exponer un servicio de lectura.
 
-## Arquitectura
+- `db/schema.cds`: entidades persistentes.
+- `db/data/finding.analyzer-Findings.csv`: datos locales de ejemplo.
+- `srv/findings-service.cds`: servicio CAP read-only que expone el modelo.
 
-- `domain`: entidades y reglas puras.
-- `application`: casos de uso y puertos.
-- `infrastructure`: adaptadores concretos, como JSON OData o repositorio en memoria.
-- `interfaces`: entrada HTTP y servidor web.
-
-El dominio y los casos de uso no conocen HTTP, archivos ni SAP OData. Esos detalles viven en adaptadores intercambiables.
-
-## Comandos
+## Servicio local
 
 ```bash
 npm install
+npm run deploy:local
+npm run watch
+```
+
+Comandos utiles:
+
+```bash
+npm run typecheck
 npm run build
-npm test
 npm start
 ```
 
-La aplicacion escucha en `http://localhost:3000` por defecto. En Cloud Foundry usa el puerto definido por `PORT`.
+Endpoint:
 
-## Despliegue BTP Cloud Foundry
+```text
+GET /odata/v4/findings/Findings
+```
 
-Con la CLI de Cloud Foundry instalada y autenticada:
+## App de carga
 
-```bash
-cf push
+La app UI5 freestyle permite seleccionar un fichero JSON local y enviarlo al
+servicio de carga.
+
+```text
+http://localhost:4004/findings-uploader/webapp/index.html
+```
+
+## Servicio de carga
+
+El servicio de carga recibe el JSON exportado de OData como texto y hace `UPSERT` por `ID`.
+
+Estructura interna:
+
+- `FindingLoader`: carga findings desde una fuente JSON intercambiable.
+- `TextJsonFindingSource`: fuente actual basada en el payload recibido por la accion OData.
+- `ODataFindingsJsonParser`: transforma el JSON OData exportado al modelo `Findings`.
+- `FindingsRepository`: encapsula la actualizacion de la base de datos.
+
+Organizacion:
+
+- `srv/lib/loader`: carga y parseo desde fuentes JSON.
+- `srv/lib/parser`: transformacion de formatos externos al modelo interno.
+- `srv/lib/repository`: escritura/lectura de persistencia.
+- `srv/lib/services`: servicios de aplicacion que orquestan loaders y repositorios.
+
+La implementacion de servicio esta desarrollada en TypeScript. CAP ejecuta los
+handlers `.ts` en desarrollo mediante `tsx`.
+
+```text
+POST /odata/v4/findings-import/importFromJson
+Content-Type: application/json
+```
+
+Body:
+
+```json
+{
+  "payload": "{\"d\":{\"results\":[...]}}"
+}
 ```

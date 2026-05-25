@@ -1,20 +1,35 @@
 {
   "name": "finding-analyzer",
   "version": "0.1.0",
-  "description": "Local and SAP BTP Cloud Foundry app to import and inspect SAP S/4 migration findings.",
   "private": true,
-  "type": "module",
-  "engines": {
-    "node": ">=20"
-  },
+  "description": "CAP service to expose SAP S/4 migration findings.",
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "start": "node dist/src/main.js",
-    "dev": "npm run build && npm start",
-    "test": "npm run build && node --test dist/**/*.test.js"
+    "start": "cds serve all",
+    "watch": "cds-ts watch",
+    "build": "cds build && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "deploy:local": "cds deploy --to sqlite:db.sqlite"
+  },
+  "dependencies": {
+    "@cap-js/sqlite": "^1.7.8",
+    "@sap/cds": "^8.9.4",
+    "express": "^4.18.3"
   },
   "devDependencies": {
+    "@sap/cds-dk": "^8.9.5",
+    "cds-plugin-ui5": "^0.13.1",
     "@types/node": "^20.12.12",
+    "tsx": "^4.22.3",
     "typescript": "^5.4.5"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db.sqlite"
+        }
+      }
+    }
   }
 }

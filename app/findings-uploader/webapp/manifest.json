@@ -1,0 +1,44 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "finding.analyzer.uploader",
+    "type": "application",
+    "title": "Finding Uploader",
+    "description": "Upload SAP S/4 migration findings from an exported OData JSON file",
+    "applicationVersion": {
+      "version": "0.1.0"
+    },
+    "dataSources": {
+      "findingsImportService": {
+        "uri": "/odata/v4/findings-import/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.unified": {}
+      }
+    },
+    "rootView": {
+      "viewName": "finding.analyzer.uploader.view.Upload",
+      "type": "XML",
+      "async": true,
+      "id": "Upload"
+    }
+  }
+}

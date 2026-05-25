@@ -1,6 +1,11 @@
 node_modules/
+gen/
 dist/
+.cds-services.json
+db.sqlite
+db.sqlite-*
 .env
 .DS_Store
 npm-debug.log*
 findings*.txt
+findings*.json
