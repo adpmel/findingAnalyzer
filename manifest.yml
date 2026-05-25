@@ -1,0 +1,11 @@
+---
+applications:
+  - name: finding-analyzer
+    memory: 256M
+    disk_quota: 512M
+    instances: 1
+    buildpacks:
+      - nodejs_buildpack
+    command: npm start
+    env:
+      NODE_ENV: production

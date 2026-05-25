@@ -1,0 +1,20 @@
+{
+  "name": "finding-analyzer",
+  "version": "0.1.0",
+  "description": "Local and SAP BTP Cloud Foundry app to import and inspect SAP S/4 migration findings.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/main.js",
+    "dev": "npm run build && npm start",
+    "test": "npm run build && node --test dist/**/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "typescript": "^5.4.5"
+  }
+}

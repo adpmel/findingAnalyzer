@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Finding Analyzer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-label="Carga de findings">
+        <div>
+          <h1>Finding Analyzer</h1>
+          <p>Findings de migracion S/4 desde export OData JSON</p>
+        </div>
+        <label class="file-control">
+          <span>Cargar JSON</span>
+          <input id="finding-file" type="file" accept="application/json,.json" />
+        </label>
+      </section>
+
+      <section class="summary-grid" aria-label="Resumen">
+        <article>
+          <span>Total</span>
+          <strong id="total-count">0</strong>
+        </article>
+        <article>
+          <span>Prioridad 1</span>
+          <strong id="priority-1">0</strong>
+        </article>
+        <article>
+          <span>Prioridad 2</span>
+          <strong id="priority-2">0</strong>
+        </article>
+        <article>
+          <span>Prioridad 3</span>
+          <strong id="priority-3">0</strong>
+        </article>
+        <article>
+          <span>Prioridad 4</span>
+          <strong id="priority-4">0</strong>
+        </article>
+      </section>
+
+      <section class="table-shell" aria-label="Findings">
+        <div class="table-actions">
+          <input id="finding-filter" type="search" placeholder="Filtrar por objeto, paquete, responsable o mensaje" />
+          <span id="status-message" role="status"></span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Prioridad</th>
+                <th>Objeto</th>
+                <th>Paquete</th>
+                <th>Responsable</th>
+                <th>Mensaje</th>
+                <th>Nota</th>
+                <th>Scope</th>
+              </tr>
+            </thead>
+            <tbody id="findings-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
