@@ -2,32 +2,76 @@
   controllerName="finding.analyzer.uploader.controller.Upload"
   xmlns:mvc="sap.ui.core.mvc"
   xmlns="sap.m"
+  xmlns:core="sap.ui.core"
   xmlns:unified="sap.ui.unified">
   <App>
-    <Page title="Finding Uploader">
+    <Page title="Finding Loader">
       <content>
-        <VBox class="sapUiMediumMargin" width="100%">
-          <Title text="Cargar findings desde JSON" level="H2" />
-          <Text text="Selecciona el JSON exportado del servicio OData y ejecuta la carga." class="sapUiTinyMarginTop sapUiSmallMarginBottom" />
+        <IconTabBar class="sapUiResponsiveContentPadding">
+          <items>
+            <IconTabFilter text="Archivo JSON" key="json">
+              <VBox class="sapUiMediumMargin" width="100%">
+                <Title text="Cargar findings desde JSON" level="H2" />
+                <Text text="Selecciona el JSON exportado del servicio OData y ejecuta la carga." class="sapUiTinyMarginTop sapUiSmallMarginBottom" />
 
-          <unified:FileUploader
-            id="fileUploader"
-            width="32rem"
-            buttonText="Seleccionar JSON"
-            fileType="json"
-            mimeType="application/json"
-            placeholder="Selecciona un fichero .json"
-            change=".onFileChange"
-            class="sapUiSmallMarginBottom" />
+                <unified:FileUploader
+                  id="fileUploader"
+                  width="32rem"
+                  buttonText="Seleccionar JSON"
+                  fileType="json"
+                  mimeType="application/json"
+                  placeholder="Selecciona un fichero .json"
+                  change=".onFileChange"
+                  class="sapUiSmallMarginBottom" />
 
-          <Button id="uploadButton" text="Cargar findings" type="Emphasized" press=".onUpload" enabled="false" />
+                <Button id="uploadButton" text="Cargar findings" type="Emphasized" press=".onUpload" enabled="false" />
+              </VBox>
+            </IconTabFilter>
 
-          <MessageStrip
-            id="resultMessage"
-            class="sapUiSmallMarginTop"
-            visible="false"
-            showIcon="true" />
-        </VBox>
+            <IconTabFilter text="Servicio OData" key="odata">
+              <VBox class="sapUiMediumMargin" width="100%">
+                <Title text="Cargar findings desde servicio" level="H2" />
+                <Text text="Selecciona el proyecto y el numero maximo de findings a cargar. Usa 0 para cargar todos los resultados devueltos por el servicio." class="sapUiTinyMarginTop sapUiSmallMarginBottom" />
+
+                <HBox alignItems="End" class="sapUiTinyMarginBottom">
+                  <VBox>
+                    <Label text="Proyecto" labelFor="projectSelect" />
+                    <Select
+                      id="projectSelect"
+                      width="32rem"
+                      change=".onProjectSelectionChange"
+                      items="{projects>/items}">
+                      <core:Item key="{projects>projectId}" text="{projects>displayText}" />
+                    </Select>
+                  </VBox>
+                  <Button
+                    text="Actualizar proyectos"
+                    press=".onRefreshProjects"
+                    class="sapUiSmallMarginBegin" />
+                </HBox>
+
+                <Text text="{projects>/statusText}" class="sapUiTinyMarginBottom" />
+
+                <Label text="Numero de findings" labelFor="maxFindingsInput" />
+                <StepInput
+                  id="maxFindingsInput"
+                  width="12rem"
+                  min="0"
+                  value="0"
+                  change=".onProjectSelectionChange"
+                  class="sapUiSmallMarginBottom" />
+
+                <Button id="odataLoadButton" text="Cargar desde servicio" type="Emphasized" press=".onLoadFromOData" enabled="false" />
+              </VBox>
+            </IconTabFilter>
+          </items>
+        </IconTabBar>
+
+        <MessageStrip
+          id="resultMessage"
+          class="sapUiMediumMargin"
+          visible="false"
+          showIcon="true" />
       </content>
     </Page>
   </App>

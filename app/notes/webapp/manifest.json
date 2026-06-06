@@ -1,0 +1,135 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "finding.analyzer.notes",
+    "type": "application",
+    "title": "Notas",
+    "applicationVersion": { "version": "0.1.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/FindingsService/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": { "synchronizationMode": "None", "operationMode": "Server" }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "NotesList",
+          "target": "NotesList"
+        },
+        {
+          "pattern": "Notes({key}):?query:",
+          "name": "NoteObjectPage",
+          "target": "NoteObjectPage"
+        },
+        {
+          "pattern": "Notes({key})/examples({key2}):?query:",
+          "name": "NoteExamplesObjectPage",
+          "target": "NoteExamplesObjectPage"
+        },
+        {
+          "pattern": "Notes({key})/findings({key2}):?query:",
+          "name": "FindingObjectPage",
+          "target": "FindingObjectPage"
+        }
+      ],
+      "targets": {
+        "NotesList": {
+          "type": "Component",
+          "id": "NotesList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "Notes",
+              "navigation": {
+                "Notes": {
+                  "detail": { "route": "NoteObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "NoteObjectPage": {
+          "type": "Component",
+          "id": "NoteObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Notes",
+              "navigation": {
+                "examples": {
+                  "detail": { "route": "NoteExamplesObjectPage" }
+                },
+                "findings": {
+                  "detail": { "route": "FindingObjectPage" }
+                }
+              },
+              "controlConfiguration": {
+                "examples/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "creationMode": {
+                      "name": "NewPage"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "NoteExamplesObjectPage": {
+          "type": "Component",
+          "id": "NoteExamplesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "NoteExamples"
+            }
+          }
+        },
+        "FindingObjectPage": {
+          "type": "Component",
+          "id": "FindingObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Findings",
+              "content": {
+                "header": {
+                  "actions": {
+                    "proposeCorrectionWithBusy": {
+                      "text": "Proponer correccion",
+                      "press": "finding.analyzer.notes.ext.controller.FindingObjectPage.onProposeCorrection",
+                      "visible": true,
+                      "enabled": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

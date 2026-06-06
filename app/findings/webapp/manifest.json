@@ -1,0 +1,103 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "finding.analyzer.findings",
+    "type": "application",
+    "title": "Findings",
+    "applicationVersion": { "version": "0.1.0" },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/FindingsService/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": { "synchronizationMode": "None", "operationMode": "Server" }
+      }
+    },
+    "routing": {
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "FindingsList",
+          "target": "FindingsList"
+        },
+        {
+          "pattern": "Findings({key}):?query:",
+          "name": "FindingObjectPage",
+          "target": "FindingObjectPage"
+        }
+      ],
+      "targets": {
+        "FindingsList": {
+          "type": "Component",
+          "id": "FindingsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "Findings",
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "selectionMode": "Multi"
+                  },
+                  "actions": {
+                    "bulkProposeCorrection": {
+                      "text": "Proponer correccion LLM",
+                      "press": "finding.analyzer.findings.ext.controller.FindingsList.onBulkProposeCorrection",
+                      "requiresSelection": true,
+                      "enabled": true
+                    }
+                  }
+                }
+              },
+              "navigation": {
+                "Findings": {
+                  "detail": { "route": "FindingObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "FindingObjectPage": {
+          "type": "Component",
+          "id": "FindingObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Findings",
+              "content": {
+                "header": {
+                  "actions": {
+                    "proposeCorrectionWithBusy": {
+                      "text": "Proponer correccion",
+                      "press": "finding.analyzer.findings.ext.controller.FindingObjectPage.onProposeCorrection",
+                      "visible": true,
+                      "enabled": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

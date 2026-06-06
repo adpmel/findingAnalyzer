@@ -4,8 +4,8 @@
   "private": true,
   "description": "CAP service to expose SAP S/4 migration findings.",
   "scripts": {
-    "start": "cds serve all",
-    "watch": "cds-ts watch",
+    "start": "node -r dotenv/config node_modules/@sap/cds-dk/bin/cds.js serve all",
+    "watch": "node -r dotenv/config node_modules/@sap/cds-dk/bin/cds.js watch",
     "build": "cds build && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "deploy:local": "cds deploy --to sqlite:db.sqlite"
@@ -13,7 +13,9 @@
   "dependencies": {
     "@cap-js/sqlite": "^1.7.8",
     "@sap/cds": "^8.9.4",
-    "express": "^4.18.3"
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "undici": "^6.25.0"
   },
   "devDependencies": {
     "@sap/cds-dk": "^8.9.5",
@@ -23,6 +25,11 @@
     "typescript": "^5.4.5"
   },
   "cds": {
+    "server": {
+      "body_parser": {
+        "limit": "100mb"
+      }
+    },
     "requires": {
       "db": {
         "kind": "sqlite",
